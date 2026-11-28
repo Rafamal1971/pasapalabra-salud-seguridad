@@ -10,30 +10,60 @@
 body{
  margin:0;font-family:Arial,sans-serif;
  background:linear-gradient(135deg,#101b35,#233f70);
- color:white;min-height:100vh;padding:20px
-}
-.container{max-width:900px;margin:auto;text-align:center}
-h1{color:#70e1a1;font-size:32px}
-.subtitle{color:#d5def5}
-.panel{
- background:#fff;color:#17233b;border-radius:18px;
- padding:22px;margin:20px 0;box-shadow:0 8px 25px #0004
-}
-#timer{font-size:35px;font-weight:bold;color:#e34b50}
+
 #rosco{
- display:flex;flex-wrap:wrap;justify-content:center;
- gap:8px;margin:20px auto;max-width:650px
+ position:relative;
+ width:min(90vw,430px);
+ aspect-ratio:1;
+ margin:25px auto;
 }
+
 .letter{
- width:43px;height:43px;border-radius:50%;
- background:#315b9e;color:white;font-weight:bold;
- display:flex;align-items:center;justify-content:center;
- border:2px solid white
+ position:absolute;
+ width:38px;
+ height:38px;
+ border-radius:50%;
+ background:#315b9e;
+ color:white;
+ font-weight:bold;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ border:2px solid white;
+ transform:translate(-50%,-50%);
+ font-size:15px;
+ z-index:2;
 }
+
+#roscoCenter{
+ position:absolute;
+ left:50%;
+ top:50%;
+ transform:translate(-50%,-50%);
+ width:62%;
+ min-height:130px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:12px;
+ background:#fff;
+ color:#17233b;
+ border-radius:50%;
+ box-shadow:0 3px 12px #0003;
+}
+
+#roscoCenter #question{
+ font-size:14px;
+ font-weight:bold;
+ min-height:0;
+ line-height:1.4;
+}
+
 .letter.active{background:#ffbd38;color:#18233a}
 .letter.correct{background:#25a76b}
 .letter.wrong{background:#e34b50}
 .letter.pass{background:#79869c}
+
 #question{font-size:20px;font-weight:bold;min-height:95px}
 input{
  padding:13px;width:90%;max-width:450px;
@@ -63,10 +93,13 @@ button{
 Errores: <span id="errors">0</span></div>
 </div>
 
-<div id="rosco"></div>
+<div id="rosco">
+  <div id="roscoCenter">
+    <div id="question">Pulsa COMENZAR para iniciar el reto.</div>
+  </div>
+</div>
 
 <div class="panel">
-<div id="question">Pulsa COMENZAR para iniciar el reto.</div>
 <input id="answer" placeholder="Escribe tu respuesta..." autocomplete="off">
 <div>
 <button id="answerBtn" onclick="checkAnswer()">✔ ACIERTO / RESPONDER</button>
@@ -117,7 +150,13 @@ data.forEach((item,i)=>{
  el.className="letter";
  el.id="l"+i;
  el.textContent=item[0];
- rosco.appendChild(el);
+
+let angle=(2*Math.PI*i/data.length)-Math.PI/2;
+let radius=46;
+el.style.left=(50+radius*Math.cos(angle))+"%";
+el.style.top=(50+radius*Math.sin(angle))+"%";
+
+rosco.appendChild(el);
 });
 
 function normalize(s){
