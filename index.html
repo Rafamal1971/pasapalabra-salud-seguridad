@@ -189,7 +189,10 @@ function startGame(){
  current=0;hits=0;errors=0;time=480;
  completed=Array(data.length).fill(null);
  playing=true;
- document.getElementById("message").textContent="¡Mucho ánimo!";
+document.getElementById("answer").disabled=false;
+document.getElementById("answerBtn").disabled=false;
+document.getElementById("passBtn").disabled=false;
+document.getElementById("message").textContent="¡Mucho ánimo!";
  updateScore();updateRosco();showQuestion();
  timer=setInterval(()=>{
   time--;
