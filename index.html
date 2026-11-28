@@ -187,7 +187,7 @@ function updateScore(){
 function startGame(){
  clearInterval(timer);
  current=0;hits=0;errors=0;time=480;
- completed=[];
+ completed=Array(data.length).fill(null);
  playing=true;
  document.getElementById("message").textContent="¡Mucho ánimo!";
  updateScore();updateRosco();showQuestion();
