@@ -160,6 +160,37 @@ el.style.top=(50+radius*Math.sin(angle))+"%";
 rosco.appendChild(el);
 });
 
+ let audioCtx;
+
+function playSound(type){
+ if(!audioCtx){
+  audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+ }
+ if(audioCtx.state==="suspended")audioCtx.resume();
+
+ let sounds={
+  correct:[523,659,784],
+  wrong:[220,165],
+  pass:[392],
+  finish:[523,659,784,1047]
+ };
+
+ let notes=sounds[type];
+ notes.forEach((freq,i)=>{
+  let osc=audioCtx.createOscillator();
+  let gain=audioCtx.createGain();
+  let start=audioCtx.currentTime+i*0.13;
+  osc.type="sine";
+  osc.frequency.value=freq;
+  gain.gain.setValueAtTime(0.001,start);
+  gain.gain.exponentialRampToValueAtTime(0.18,start+0.02);
+  gain.gain.exponentialRampToValueAtTime(0.001,start+0.22);
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start(start);
+  osc.stop(start+0.23);
+ });
+}
 function normalize(s){
  return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"")
  .toUpperCase().replace(/[^A-ZÑ]/g,"").trim();
@@ -202,11 +233,13 @@ function checkAnswer(){
  if(!answer){document.getElementById("message").textContent="Escribe una respuesta.";return;}
  if(answer===normalize(data[current][2])){
   completed[current]="correct";hits++;
+  playSound("correct");
   document.getElementById("message").textContent="¡Correcto! 🎉";
- }else{
+}else{
   completed[current]="wrong";errors++;
+  playSound("wrong");
   document.getElementById("message").textContent="Incorrecto. La respuesta era: "+data[current][2];
- }
+}
  updateScore();
  setTimeout(()=>{if(playing){findNext();showQuestion();}},700);
 }
@@ -214,6 +247,7 @@ function checkAnswer(){
 function passQuestion(){
  if(!playing)return;
  completed[current]="pass";
+ playSound("pass");
  document.getElementById("message").textContent="Pasapalabra. Volveremos a esta letra.";
  findNext();
  showQuestion();
@@ -245,6 +279,7 @@ document.getElementById("message").textContent="¡Mucho ánimo!";
 
 function endGame(){
  playing=false;clearInterval(timer);
+ playSound("finish");
  document.getElementById("question").textContent="🏁 ¡FIN DEL PASAPALABRA!";
  document.getElementById("answer").disabled=true;
  document.getElementById("answerBtn").disabled=true;
