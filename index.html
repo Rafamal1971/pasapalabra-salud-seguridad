@@ -328,12 +328,15 @@ function updateScore(){
 function endGame(){
  playing=false;clearInterval(timer);
  playSound("finish");
- document.getElementById("question").textContent="🏁 ¡FIN DEL PASAPALABRA!";
+ document.getElementById("question").textContent="🏆 ¡RETO SUPERADO!";
  document.getElementById("answer").disabled=true;
  document.getElementById("answerBtn").disabled=true;
  document.getElementById("passBtn").disabled=true;
+  let totalAnswered=hits+errors;
+ let percentage=totalAnswered?Math.round(hits/totalAnswered*100):0;
+
  document.getElementById("message").textContent=
- "Resultado final: "+hits+" aciertos y "+errors+" errores. Letras pendientes: "+completed.filter(x=>!x).length+".";
+ "¡Enhorabuena! Has conseguido "+hits+" aciertos y "+errors+" errores. Porcentaje de acierto: "+percentage+"%.";
  updateRosco();
 }
 
