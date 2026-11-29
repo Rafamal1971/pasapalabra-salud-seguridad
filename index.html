@@ -60,6 +60,18 @@ body{
  line-height:1.4;
 }
 
+ #roscoCenter.countdown #question{
+ font-size:65px;
+ font-weight:bold;
+ color:#ffbd38;
+ animation:pop 0.8s ease;
+}
+
+@keyframes pop{
+ 0%{transform:scale(0.4)}
+ 70%{transform:scale(1.2)}
+ 100%{transform:scale(1)}
+}
 .letter.active{background:#ffbd38;color:#18233a}
 .letter.correct{background:#25a76b}
 .letter.wrong{background:#e34b50}
@@ -143,7 +155,7 @@ const data=[
 ];
 
 let current=0, hits=0, errors=0, time=480;
-let timer=null, playing=false, completed=Array(data.length).fill(null);
+let timer=null, countdownTimer=null, playing=false, completed=Array(data.length).fill(null);
 const rosco=document.getElementById("rosco");
 
 data.forEach((item,i)=>{
@@ -258,25 +270,61 @@ function updateScore(){
  document.getElementById("errors").textContent=errors;
 }
 
-function startGame(){
+ function startGame(){
  clearInterval(timer);
+ clearInterval(countdownTimer);
+
  current=0;hits=0;errors=0;time=480;
  completed=Array(data.length).fill(null);
- playing=true;
-document.getElementById("answer").disabled=false;
-document.getElementById("answerBtn").disabled=false;
-document.getElementById("passBtn").disabled=false;
-document.getElementById("message").textContent="¡Mucho ánimo!";
- updateScore();updateRosco();showQuestion();
- timer=setInterval(()=>{
-  time--;
-  let m=Math.floor(time/60),s=time%60;
-  document.getElementById("timer").textContent=
-  String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
-  if(time<=0)endGame();
+ playing=false;
+
+ document.getElementById("answer").disabled=true;
+ document.getElementById("answerBtn").disabled=true;
+ document.getElementById("passBtn").disabled=true;
+
+ document.getElementById("timer").textContent="08:00";
+ document.getElementById("message").textContent="¡Prepárate!";
+
+ updateScore();
+ updateRosco();
+
+ let count=3;
+ let center=document.getElementById("roscoCenter");
+ let question=document.getElementById("question");
+
+ center.classList.add("countdown");
+ question.textContent=count;
+
+ countdownTimer=setInterval(()=>{
+  count--;
+
+  if(count>0){
+   question.textContent=count;
+  }else{
+   clearInterval(countdownTimer);
+
+   center.classList.remove("countdown");
+   playing=true;
+
+   document.getElementById("answer").disabled=false;
+   document.getElementById("answerBtn").disabled=false;
+   document.getElementById("passBtn").disabled=false;
+
+   showQuestion();
+
+   timer=setInterval(()=>{
+    time--;
+
+    let m=Math.floor(time/60),s=time%60;
+    document.getElementById("timer").textContent=
+    String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+
+    if(time<=0)endGame();
+   },1000);
+  }
  },1000);
 }
-
+ 
 function endGame(){
  playing=false;clearInterval(timer);
  playSound("finish");
