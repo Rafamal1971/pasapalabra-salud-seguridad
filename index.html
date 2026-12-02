@@ -125,33 +125,33 @@ Errores: <span id="errors">0</span></div>
 
 <script>
 const data=[
-["A","Con la A: Suceso que provoca daño o lesión a una persona durante el trabajo.","ACCIDENTE"],
-["B","Con la B: Equipo de protección que se utiliza para proteger las manos.","GUANTES"],
-["C","Con la C: Elemento que se utiliza para proteger la cabeza frente a determinados riesgos.","CASCO"],
-["D","Con la D: Situación de peligro que puede provocar un daño.","DESLIZAMIENTO"],
-["E","Con la E: Acción de abandonar un lugar ante una emergencia siguiendo las instrucciones establecidas.","EVACUACION"],
-["F","Con la F: Elemento que permite combatir un fuego en su fase inicial.","EXTINTOR"],
-["G","Con la G: Conjunto de medidas para evitar accidentes y daños a la salud.","SEGURIDAD"],
-["H","Con la H: Documento o procedimiento que recoge instrucciones para realizar una tarea de forma segura.","HOJA"],
-["I","Con la I: Suceso no deseado que puede causar daños o lesiones.","INCIDENTE"],
-["J","Con la J: Conjunto de normas y medidas destinadas a prevenir riesgos en el trabajo.","SEGURIDAD"],
-["K","Con la K: Unidad de medida que aparece habitualmente en el peso de cargas y mercancías.","KILO"],
-["L","Con la L: Elemento de protección que se utiliza para proteger los ojos.","GAFAS"],
-["M","Con la M: Elemento que permite señalizar o advertir de un riesgo.","MARCA"],
-["N","Con la N: Conjunto de reglas que deben cumplirse para trabajar de forma segura.","NORMAS"],
-["Ñ","Contiene la Ñ: Acción de enseñar y preparar a una persona para realizar un trabajo de forma segura.","ENSEÑANZA"],
-["O","Con la O: Elemento que debe mantenerse limpio y ordenado para evitar accidentes.","ORDEN"],
-["P","Con la P: Medida destinada a evitar que ocurra un accidente.","PREVENCION"],
-["Q","Con la Q: Producto que puede presentar riesgos y debe utilizarse siguiendo sus instrucciones.","QUIMICO"],
-["R","Con la R: Posibilidad de que un peligro provoque un daño.","RIESGO"],
-["S","Con la S: Elemento que permite salir de un edificio en caso de emergencia.","SALIDA"],
-["T","Con la T: Equipo de protección que protege los pies en determinados trabajos.","BOTAS"],
-["U","Con la U: Acción de utilizar correctamente un equipo o herramienta.","USO"],
-["V","Con la V: Elemento que permite acceder al aire y que no debe bloquearse.","VENTILACION"],
-["W","Con la W: Abreviatura de la web, utilizada para acceder a recursos e información en internet.","WEB"],
-["X","Contiene la X: Acción de comprobar que una zona o equipo está en condiciones adecuadas.","INSPECCION"],
-["Y","Con la Y: En inglés, palabra que significa seguridad y que aparece en algunos mensajes de prevención.","SAFETY"],
-["Z","Con la Z: Calzado de protección que se utiliza para prevenir lesiones en los pies.","ZAPATOS"]
+["A","Empieza por A: Suceso que provoca daño o lesión a una persona durante el trabajo.","ACCIDENTE"],
+["B","Empieza por B: ¿Por qué motivo vamos al punto de encuentro 2?","BOMBA"],
+["C","Empieza por C: Elemento que se utiliza para proteger la cabeza frente a determinados riesgos.","CASCO"],
+["D","Empieza por D: ¿Cuál es nuestra consigna de emergencia?","DEPARTAMENTO 0 ACUDA A LA EXTENSIÓN 08"],
+["E","Empieza por E: Acción de abandonar un lugar ante una emergencia siguiendo las instrucciones establecidas.","EVACUACIÓN"],
+["F","Empieza por F: ¿Qué debemos echar en todos los muebles de la tienda?","FRENOS"],
+["G","Empieza por G: ¿A quiénes da instrucciones el Jefe de Intervención?","GUÍAS"],
+["H","Empieza por H: Conjunto de normas, hábitos y movimientos que ayudan a mantener una alineación adecuada del cuerpo para proteger la columna vertebral de lesiones.","HIGIENE POSTURAL"],
+["I","Empieza por I: Evento inesperado que no llega a causar lesiones o daños, pero podría haberlos provocado.","INCIDENTE"],
+["J","Empieza por J: En una llamada de emergencia, ¿quién es el manager de mayor rango de la tienda?","JEFE DE EMERGENCIA"],
+["K","Empieza por K: ¿En qué unidad de medida vienen nuestras cajas del pedido?","KILO"],
+["L","Empieza por L: Daño físico o corporal sufrido por una persona.","LESIÓN"],
+["M","Empieza por N o por M: Elemento de transporte vertical dedicado principalmente al traslado de mercancías.","MONTACARGAS"],
+["N","Empieza por N o por M: Conjunto de reglas que deben cumplirse para trabajar de forma segura.","NORMAS"],
+["Ñ","Contiene la Ñ: Conjunto de avisos de peligro y rutas de evacuación.","SEÑALÉTICA"],
+["O","Empieza por O: ¿Qué significa la O en el puesto de EHS & Ops In Store Lead?","OPERACIONES"],
+["P","Empieza por P: Conjunto de medidas destinadas a evitar accidentes.","PREVENCIÓN"],
+["Q","Contiene la Q: Dispositivo que nos llevamos en las evacuaciones para primeros auxilios.","BOTIQUÍN"],
+["R","Empieza por R: Posibilidad de que un peligro provoque un daño.","RIESGO"],
+["S","Empieza por S: Conjunto de ejercicios que hacemos para practicar las salidas a los puntos de encuentro.","SIMULACROS"],
+["T","Empieza por T: ¿Qué es lo que no debemos perder en una evacuación?","TIEMPO"],
+["U","Empieza por U: Localización exacta de salidas de emergencia, extintores, botiquines o zonas de riesgo.","UBICACIÓN"],
+["V","Empieza por V: Persona de apoyo de Seguridad.","VIGILANTE"],
+["W","Empieza por W: Bienestar en inglés.","WELLNESS"],
+["X","Contiene la X: Sustancia que puede causar daño a la salud o al entorno.","TÓXICO/A"],
+["Y","Contiene la Y: Pérdida leve y repentina del conocimiento.","DESMAYO"],
+["Z","Empieza por Z: Calzado de protección que se utiliza para prevenir lesiones en los pies.","ZAPATO CON PUNTA DE ACERO"]
 ];
 
 let current=0, hits=0, errors=0, time=480;
@@ -205,9 +205,8 @@ function playSound(type){
 }
 function normalize(s){
  return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"")
- .toUpperCase().replace(/[^A-ZÑ]/g,"").trim();
+ .toUpperCase().replace(/[^A-ZÑ0-9]/g,"").trim();
 }
-
 function updateRosco(){
  data.forEach((d,i)=>{
   let el=document.getElementById("l"+i);
