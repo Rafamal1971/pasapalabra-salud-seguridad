@@ -242,7 +242,7 @@ function checkAnswer(){
  if(!playing)return;
  let answer=normalize(document.getElementById("answer").value);
  if(!answer){document.getElementById("message").textContent="Escribe una respuesta.";return;}
- if(answer===normalize(data[current][2])){
+ if(answer===normalize(data[current][2]) || (data[current][0]==="X" && ["TOXICO","TOXICA"].includes(answer))){
   completed[current]="correct";hits++;
   playSound("correct");
   document.getElementById("message").textContent="¡Correcto! 🎉";
