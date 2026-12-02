@@ -223,7 +223,7 @@ function findNext(){
  let start=current;
  do{
   current=(current+1)%data.length;
-  if(completed[current]===null)return true;
+  if(completed[current]===null || completed[current]==="pass")return true;
  }while(current!==start);
  return false;
 }
