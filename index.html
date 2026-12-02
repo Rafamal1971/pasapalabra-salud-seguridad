@@ -223,15 +223,15 @@ function findNext(){
  let start=current;
  do{
   current=(current+1)%data.length;
-  if(!completed[current])return true;
+  if(completed[current]===null)return true;
  }while(current!==start);
  return false;
 }
 
 function showQuestion(){
  if(!playing)return;
- if(completed.every(Boolean)){endGame();return;}
- while(completed[current])findNext();
+ if(completed.every(value=>value==="correct" || value==="wrong")){endGame();return;}
+ while(completed[current]==="correct" || completed[current]==="wrong")findNext();
  document.getElementById("question").textContent=data[current][1];
  document.getElementById("answer").value="";
  document.getElementById("answer").focus();
